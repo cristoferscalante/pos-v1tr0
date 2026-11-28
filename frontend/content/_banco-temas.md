@@ -8,7 +8,7 @@ Territorio: operación diaria de tiendas y pequeños negocios en Colombia (ver s
 - [x] Cómo hacer un inventario de una tienda de barrio paso a paso | cómo hacer un inventario de una tienda | tienda de barrio → como-hacer-un-inventario-de-una-tienda (2026-11-22)
 - [x] Control de inventario en Excel o en app: qué conviene | control de inventario en Excel | comparativa → control-de-inventario-en-excel-o-en-app-que-conviene (2026-11-26)
 - [x] Cómo evitar que se pierda mercancía en tu negocio | pérdida de mercancía | todos → como-evitar-que-se-pierda-mercancia-en-tu-negocio (2026-11-23)
-- [ ] Productos vencidos: cómo controlarlos en una droguería o minimercado | control de productos vencidos | droguería
+- [x] Productos vencidos: cómo controlarlos en una droguería o minimercado | control de productos vencidos | droguería → productos-vencidos-como-controlarlos-drogueria-minimercado (2026-11-28)
 - [ ] Stock mínimo: cuánto pedir y cuándo | stock mínimo | todos
 - [ ] Inventario de una ferretería: cómo organizar miles de referencias | inventario ferretería | ferretería
 - [ ] Cómo hacer pedidos a proveedores sin quedarte sin mercancía | pedidos a proveedores | todos
@@ -18,7 +18,7 @@ Territorio: operación diaria de tiendas y pequeños negocios en Colombia (ver s
 - [x] Cómo cuadrar la caja de un negocio al final del día | cómo cuadrar caja | todos → como-cuadrar-la-caja-de-un-negocio (2026-11-22)
 - [x] Por qué no te cuadra la caja: 7 causas y cómo evitarlas | descuadre de caja | todos → por-que-no-te-cuadra-la-caja-causas-y-como-evitarlas (2026-11-26)
 - [x] Cómo recibir pagos con Nequi en tu tienda sin errores | recibir pagos Nequi tienda | tienda de barrio → como-recibir-pagos-con-nequi-en-tu-tienda (2026-11-23)
-- [ ] Base de caja: cuánto dejar y cómo controlarla | base de caja | todos
+- [x] Base de caja: cuánto dejar y cómo controlarla | base de caja | todos → base-de-caja-cuanto-dejar-y-como-controlarla (2026-11-28)
 - [ ] Cómo controlar a los cajeros sin desconfiar de ellos | control de cajeros | minimercado
 - [ ] Cuentas por pagar a proveedores: cómo llevarlas al día | cuentas por pagar proveedores | todos
 - [ ] Gastos del negocio: cómo separarlos de los de la casa | separar gastos personales y del negocio | todos
@@ -27,7 +27,7 @@ Territorio: operación diaria de tiendas y pequeños negocios en Colombia (ver s
 - [x] Cómo calcular el precio de venta de un producto | cómo calcular precio de venta | todos → como-calcular-el-precio-de-venta-de-un-producto (2026-11-22)
 - [x] Margen de ganancia de una tienda de barrio en Colombia | margen de ganancia tienda | tienda de barrio → margen-de-ganancia-de-una-tienda-de-barrio-en-colombia (2026-11-24)
 - [x] Vender al por mayor y al detal en el mismo negocio | vender al por mayor y al detal | distribuidora → vender-al-por-mayor-y-al-detal-en-el-mismo-negocio (2026-11-26)
-- [ ] Cómo saber qué productos dejan más ganancia | productos que más ganancia dejan | todos
+- [x] Cómo saber qué productos dejan más ganancia | productos que más ganancia dejan | todos → como-saber-que-productos-dejan-mas-ganancia (2026-11-28)
 - [ ] Promociones que sí funcionan en una tienda pequeña | promociones para tiendas | todos
 - [ ] Cómo vender más en una tienda de barrio | cómo vender más en una tienda | tienda de barrio
 
@@ -45,7 +45,7 @@ Territorio: operación diaria de tiendas y pequeños negocios en Colombia (ver s
 - [ ] Cómo fidelizar a los clientes de tu negocio | fidelizar clientes negocio | todos
 
 ## Guías por tipo de negocio
-- [ ] Cómo administrar una droguería pequeña | administrar droguería | droguería
+- [x] Cómo administrar una droguería pequeña | administrar droguería | droguería → como-administrar-una-drogueria-pequena (2026-11-28)
 - [ ] Cómo administrar una panadería: producción, ventas y caja | administrar panadería | panadería
 - [ ] Cómo administrar una papelería en temporada escolar | administrar papelería | papelería
 - [ ] Cómo administrar una tienda de mascotas | administrar tienda de mascotas | mascotas
