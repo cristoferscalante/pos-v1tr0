@@ -9,7 +9,7 @@ Territorio: operación diaria de tiendas y pequeños negocios en Colombia (ver s
 - [x] Control de inventario en Excel o en app: qué conviene | control de inventario en Excel | comparativa → control-de-inventario-en-excel-o-en-app-que-conviene (2026-11-26)
 - [x] Cómo evitar que se pierda mercancía en tu negocio | pérdida de mercancía | todos → como-evitar-que-se-pierda-mercancia-en-tu-negocio (2026-11-23)
 - [x] Productos vencidos: cómo controlarlos en una droguería o minimercado | control de productos vencidos | droguería → productos-vencidos-como-controlarlos-drogueria-minimercado (2026-11-28)
-- [ ] Stock mínimo: cuánto pedir y cuándo | stock mínimo | todos
+- [x] Stock mínimo: cuánto pedir y cuándo | stock mínimo | todos → stock-minimo-cuanto-pedir-y-cuando (2026-12-01)
 - [ ] Inventario de una ferretería: cómo organizar miles de referencias | inventario ferretería | ferretería
 - [ ] Cómo hacer pedidos a proveedores sin quedarte sin mercancía | pedidos a proveedores | todos
 - [ ] Inventario con código de barras desde el celular | inventario con código de barras | todos
@@ -19,7 +19,7 @@ Territorio: operación diaria de tiendas y pequeños negocios en Colombia (ver s
 - [x] Por qué no te cuadra la caja: 7 causas y cómo evitarlas | descuadre de caja | todos → por-que-no-te-cuadra-la-caja-causas-y-como-evitarlas (2026-11-26)
 - [x] Cómo recibir pagos con Nequi en tu tienda sin errores | recibir pagos Nequi tienda | tienda de barrio → como-recibir-pagos-con-nequi-en-tu-tienda (2026-11-23)
 - [x] Base de caja: cuánto dejar y cómo controlarla | base de caja | todos → base-de-caja-cuanto-dejar-y-como-controlarla (2026-11-28)
-- [ ] Cómo controlar a los cajeros sin desconfiar de ellos | control de cajeros | minimercado
+- [x] Cómo controlar a los cajeros sin desconfiar de ellos | control de cajeros | minimercado → como-controlar-a-los-cajeros-sin-desconfiar-de-ellos (2026-12-01)
 - [ ] Cuentas por pagar a proveedores: cómo llevarlas al día | cuentas por pagar proveedores | todos
 - [ ] Gastos del negocio: cómo separarlos de los de la casa | separar gastos personales y del negocio | todos
 
@@ -28,14 +28,14 @@ Territorio: operación diaria de tiendas y pequeños negocios en Colombia (ver s
 - [x] Margen de ganancia de una tienda de barrio en Colombia | margen de ganancia tienda | tienda de barrio → margen-de-ganancia-de-una-tienda-de-barrio-en-colombia (2026-11-24)
 - [x] Vender al por mayor y al detal en el mismo negocio | vender al por mayor y al detal | distribuidora → vender-al-por-mayor-y-al-detal-en-el-mismo-negocio (2026-11-26)
 - [x] Cómo saber qué productos dejan más ganancia | productos que más ganancia dejan | todos → como-saber-que-productos-dejan-mas-ganancia (2026-11-28)
-- [ ] Promociones que sí funcionan en una tienda pequeña | promociones para tiendas | todos
+- [x] Promociones que sí funcionan en una tienda pequeña | promociones para tiendas | todos → promociones-que-si-funcionan-en-una-tienda-pequena (2026-12-01)
 - [ ] Cómo vender más en una tienda de barrio | cómo vender más en una tienda | tienda de barrio
 
 ## Facturación electrónica DIAN
 - [x] Facturación electrónica para tiendas: quién está obligado | facturación electrónica tienda | todos → facturacion-electronica-para-tiendas-quien-esta-obligado (2026-11-22)
 - [x] Factura electrónica o documento equivalente POS: diferencias | documento equivalente POS | todos → factura-electronica-o-documento-equivalente-pos-diferencias (2026-11-23)
 - [x] Cómo emitir una factura electrónica desde el celular | factura electrónica desde el celular | todos → como-emitir-una-factura-electronica-desde-el-celular (2026-11-26)
-- [ ] Régimen simple y facturación electrónica: lo básico | régimen simple facturación | todos
+- [x] Régimen simple y facturación electrónica: lo básico | régimen simple facturación | todos → regimen-simple-y-facturacion-electronica-lo-basico (2026-12-01)
 - [ ] Errores comunes al empezar con la facturación electrónica | errores facturación electrónica | todos
 
 ## Vender más: catálogo, pedidos y clientes
