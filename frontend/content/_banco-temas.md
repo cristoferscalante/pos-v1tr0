@@ -10,7 +10,7 @@ Territorio: operación diaria de tiendas y pequeños negocios en Colombia (ver s
 - [x] Cómo evitar que se pierda mercancía en tu negocio | pérdida de mercancía | todos → como-evitar-que-se-pierda-mercancia-en-tu-negocio (2026-11-23)
 - [x] Productos vencidos: cómo controlarlos en una droguería o minimercado | control de productos vencidos | droguería → productos-vencidos-como-controlarlos-drogueria-minimercado (2026-11-28)
 - [x] Stock mínimo: cuánto pedir y cuándo | stock mínimo | todos → stock-minimo-cuanto-pedir-y-cuando (2026-12-01)
-- [ ] Inventario de una ferretería: cómo organizar miles de referencias | inventario ferretería | ferretería
+- [x] Inventario de una ferretería: cómo organizar miles de referencias | inventario ferretería | ferretería → inventario-de-una-ferreteria-como-organizar-miles-de-referencias (2026-12-02)
 - [ ] Cómo hacer pedidos a proveedores sin quedarte sin mercancía | pedidos a proveedores | todos
 - [ ] Inventario con código de barras desde el celular | inventario con código de barras | todos
 
@@ -20,7 +20,7 @@ Territorio: operación diaria de tiendas y pequeños negocios en Colombia (ver s
 - [x] Cómo recibir pagos con Nequi en tu tienda sin errores | recibir pagos Nequi tienda | tienda de barrio → como-recibir-pagos-con-nequi-en-tu-tienda (2026-11-23)
 - [x] Base de caja: cuánto dejar y cómo controlarla | base de caja | todos → base-de-caja-cuanto-dejar-y-como-controlarla (2026-11-28)
 - [x] Cómo controlar a los cajeros sin desconfiar de ellos | control de cajeros | minimercado → como-controlar-a-los-cajeros-sin-desconfiar-de-ellos (2026-12-01)
-- [ ] Cuentas por pagar a proveedores: cómo llevarlas al día | cuentas por pagar proveedores | todos
+- [x] Cuentas por pagar a proveedores: cómo llevarlas al día | cuentas por pagar proveedores | todos → cuentas-por-pagar-a-proveedores-como-llevarlas-al-dia (2026-12-02)
 - [ ] Gastos del negocio: cómo separarlos de los de la casa | separar gastos personales y del negocio | todos
 
 ## Ventas, precios y márgenes
@@ -40,13 +40,13 @@ Territorio: operación diaria de tiendas y pequeños negocios en Colombia (ver s
 
 ## Vender más: catálogo, pedidos y clientes
 - [x] Catálogo en línea para tu tienda: cómo recibir pedidos por WhatsApp | catálogo en línea pedidos WhatsApp | todos → catalogo-en-linea-pedidos-whatsapp (2026-11-22)
-- [ ] Domicilios en una tienda de barrio: cómo organizarlos | domicilios tienda de barrio | tienda de barrio
+- [x] Domicilios en una tienda de barrio: cómo organizarlos | domicilios tienda de barrio | tienda de barrio → domicilios-en-una-tienda-de-barrio-como-organizarlos (2026-12-02)
 - [ ] Recibos digitales: por qué tus clientes los prefieren | recibo digital | todos
 - [ ] Cómo fidelizar a los clientes de tu negocio | fidelizar clientes negocio | todos
 
 ## Guías por tipo de negocio
 - [x] Cómo administrar una droguería pequeña | administrar droguería | droguería → como-administrar-una-drogueria-pequena (2026-11-28)
-- [ ] Cómo administrar una panadería: producción, ventas y caja | administrar panadería | panadería
+- [x] Cómo administrar una panadería: producción, ventas y caja | administrar panadería | panadería → como-administrar-una-panaderia-produccion-ventas-y-caja (2026-12-02)
 - [ ] Cómo administrar una papelería en temporada escolar | administrar papelería | papelería
 - [ ] Cómo administrar una tienda de mascotas | administrar tienda de mascotas | mascotas
 - [ ] Cómo administrar un minimercado con varios cajeros | administrar minimercado | minimercado
