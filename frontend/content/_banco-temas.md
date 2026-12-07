@@ -42,22 +42,22 @@ Territorio: operación diaria de tiendas y pequeños negocios en Colombia (ver s
 - [x] Catálogo en línea para tu tienda: cómo recibir pedidos por WhatsApp | catálogo en línea pedidos WhatsApp | todos → catalogo-en-linea-pedidos-whatsapp (2026-11-22)
 - [x] Domicilios en una tienda de barrio: cómo organizarlos | domicilios tienda de barrio | tienda de barrio → domicilios-en-una-tienda-de-barrio-como-organizarlos (2026-12-02)
 - [x] Recibos digitales: por qué tus clientes los prefieren | recibo digital | todos → recibos-digitales-por-que-tus-clientes-los-prefieren (2026-12-04)
-- [ ] Cómo fidelizar a los clientes de tu negocio | fidelizar clientes negocio | todos
+- [x] Cómo fidelizar a los clientes de tu negocio | fidelizar clientes negocio | todos → como-fidelizar-a-los-clientes-de-tu-negocio (2026-12-07)
 
 ## Guías por tipo de negocio
 - [x] Cómo administrar una droguería pequeña | administrar droguería | droguería → como-administrar-una-drogueria-pequena (2026-11-28)
 - [x] Cómo administrar una panadería: producción, ventas y caja | administrar panadería | panadería → como-administrar-una-panaderia-produccion-ventas-y-caja (2026-12-02)
 - [x] Cómo administrar una papelería en temporada escolar | administrar papelería | papelería → como-administrar-una-papeleria-en-temporada-escolar (2026-12-03)
 - [x] Cómo administrar una tienda de mascotas | administrar tienda de mascotas | mascotas → como-administrar-una-tienda-de-mascotas (2026-12-04)
-- [ ] Cómo administrar un minimercado con varios cajeros | administrar minimercado | minimercado
+- [x] Cómo administrar un minimercado con varios cajeros | administrar minimercado | minimercado → como-administrar-un-minimercado-con-varios-cajeros (2026-12-07)
 - [x] Cómo montar una tienda de barrio en Colombia: lo que necesitas | cómo montar una tienda de barrio | emprendedor → como-montar-una-tienda-de-barrio-en-colombia (2026-11-24)
 - [ ] Cómo administrar una licorera | administrar licorera | licorera
 - [ ] Cómo administrar un almacén de ropa pequeño | administrar almacén de ropa | ropa
 
 ## Comparativas y elección de herramientas
-- [ ] Cuaderno o app: cómo llevar las cuentas de tu negocio | llevar cuentas del negocio | todos
+- [x] Cuaderno o app: cómo llevar las cuentas de tu negocio | llevar cuentas del negocio | todos → cuaderno-o-app-como-llevar-las-cuentas-de-tu-negocio (2026-12-07)
 - [ ] Caja registradora o POS en el celular | caja registradora vs POS | comparativa
-- [ ] Qué es un sistema POS y para qué sirve en un negocio pequeño | qué es un sistema POS | informativa
+- [x] Qué es un sistema POS y para qué sirve en un negocio pequeño | qué es un sistema POS | informativa → que-es-un-sistema-pos-y-para-que-sirve-en-un-negocio-pequeno (2026-12-07)
 - [x] Cómo elegir un software POS para tu negocio en Colombia | software POS Colombia | comercial → como-elegir-un-software-pos-para-tu-negocio-en-colombia (2026-11-24)
 - [x] POS que funciona sin internet: por qué importa | POS sin internet | comercial → pos-que-funciona-sin-internet-por-que-importa (2026-11-23)
 - [ ] Impresora térmica de 58 mm para tu negocio: guía de compra | impresora térmica 58 mm | comercial
