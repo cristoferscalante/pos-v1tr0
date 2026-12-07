@@ -234,6 +234,7 @@ const ultimaFecha = publicos[0]?.updated || publicos[0]?.date || hoy
 escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <url><loc>${SITE}/</loc><lastmod>${ultimaFecha}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<url><loc>${SITE}/registro</loc><lastmod>${ultimaFecha}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>${SITE}/blog/</loc><lastmod>${ultimaFecha}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
 ${publicos.map((p) => {
   const imgUrl = p.cover ? (p.cover.startsWith('http') ? p.cover : `${SITE}${p.cover}`) : ''
@@ -243,11 +244,65 @@ ${publicos.map((p) => {
 </urlset>\n`)
 
 const AI_AGENTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'Google-Extended', 'PerplexityBot', 'Perplexity-User', 'Applebot', 'Applebot-Extended']
-const robotsRules = ['User-agent: *', 'Allow: /', 'Disallow: /api-proxy/', 'Disallow: /login', '']
-  .concat(AI_AGENTS.flatMap((ua) => [`User-agent: ${ua}`, 'Allow: /', 'Disallow: /api-proxy/', 'Disallow: /login', '']))
+const robotsRules = ['User-agent: *', 'Allow: /', 'Disallow: /api-proxy/', '']
+  .concat(AI_AGENTS.flatMap((ua) => [`User-agent: ${ua}`, 'Allow: /', 'Disallow: /api-proxy/', '']))
   .concat([`Sitemap: ${SITE}/sitemap.xml`, ''])
   .join('\n')
 escribir('robots.txt', robotsRules)
+
+/**
+ * Shells HTML dedicados para rutas de la SPA (/registro, /login y fallback dinámico /app.html).
+ * Evita que /registro o catálogos públicos hereden el <link rel="canonical" href="https://pos.v1tr0.com/" />
+ * de index.html, lo que disparaba "Página alternativa con etiqueta canónica adecuada" en Search Console.
+ */
+const indexHtmlPath = path.join(DIST, 'index.html')
+if (fs.existsSync(indexHtmlPath)) {
+  const baseHtml = fs.readFileSync(indexHtmlPath, 'utf8')
+  const crearShellSpa = ({ title, desc, url, robots, noscriptHtml, canonical = true }) => {
+    let out = baseHtml
+      .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
+      .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${esc(desc)}" />`)
+      .replace(/<meta name="robots" content="[^"]*"\s*\/>/, `<meta name="robots" content="${robots}" />`)
+      .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${url}" />`)
+      .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${esc(title)}" />`)
+      .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${esc(desc)}" />`)
+      .replace(/<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${esc(title)}" />`)
+      .replace(/<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${esc(desc)}" />`)
+    if (canonical) {
+      out = out.replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${url}" />`)
+    } else {
+      out = out.replace(/\s*<link rel="canonical" href="[^"]*"\s*\/>/, '')
+    }
+    if (noscriptHtml) {
+      out = out.replace(/<noscript>[\s\S]*?<\/noscript>/, `<noscript>${noscriptHtml}</noscript>`)
+    }
+    return out
+  }
+
+  escribir('registro.html', crearShellSpa({
+    title: 'Crear cuenta gratis 7 días — V1TR0 POS | Prueba sin tarjeta',
+    desc: 'Activa tu prueba gratis de 7 días en V1TR0 POS sin tarjeta de crédito. Vende al detal y por mayor, controla inventario, caja y factura ante la DIAN desde tu celular.',
+    url: `${SITE}/registro`,
+    robots: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
+    noscriptHtml: `<main style="max-width:760px;margin:2rem auto;padding:1rem;font-family:sans-serif"><h1>Prueba gratis 7 días de V1TR0 POS</h1><p>Crea la cuenta de tu tienda, minimercado, droguería o ferretería en Colombia sin tarjeta de crédito. Activa JavaScript para completar el registro o vuelve a <a href="${SITE}/">V1TR0 POS</a>.</p></main>`,
+  }))
+
+  escribir('login.html', crearShellSpa({
+    title: 'Iniciar sesión — V1TR0 POS | Ingresa a tu punto de venta',
+    desc: 'Ingresa a tu cuenta de V1TR0 POS para gestionar ventas, inventario, cierre de caja, catálogo con pedidos por WhatsApp y facturación electrónica DIAN.',
+    url: `${SITE}/login`,
+    robots: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
+    noscriptHtml: `<main style="max-width:760px;margin:2rem auto;padding:1rem;font-family:sans-serif"><h1>Iniciar sesión en V1TR0 POS</h1><p>Ingresa con tu correo y contraseña para abrir tu punto de venta. ¿Aún no tienes cuenta? <a href="${SITE}/registro">Activa tu prueba gratis de 7 días</a>.</p></main>`,
+  }))
+
+  escribir('app.html', crearShellSpa({
+    title: 'V1TR0 POS — Catálogo y aplicación de punto de venta',
+    desc: 'Aplicación web de punto de venta y catálogo en línea de V1TR0 POS para comercios en Colombia.',
+    url: `${SITE}/`,
+    robots: 'noindex, follow',
+    canonical: false,
+  }))
+}
 
 escribir('blog/feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Blog de V1TR0 POS — Guías para tiendas y negocios en Colombia</title><link>${SITE}/blog/</link><atom:link href="${SITE}/blog/feed.xml" rel="self" type="application/rss+xml" /><description>Guías prácticas de inventario, caja, precios y facturación electrónica DIAN para comercios en Pitalito, el Huila y toda Colombia.</description><language>es-co</language>
