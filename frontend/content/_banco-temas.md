@@ -51,12 +51,12 @@ Territorio: operación diaria de tiendas y pequeños negocios en Colombia (ver s
 - [x] Cómo administrar una tienda de mascotas | administrar tienda de mascotas | mascotas → como-administrar-una-tienda-de-mascotas (2026-12-04)
 - [x] Cómo administrar un minimercado con varios cajeros | administrar minimercado | minimercado → como-administrar-un-minimercado-con-varios-cajeros (2026-12-07)
 - [x] Cómo montar una tienda de barrio en Colombia: lo que necesitas | cómo montar una tienda de barrio | emprendedor → como-montar-una-tienda-de-barrio-en-colombia (2026-11-24)
-- [ ] Cómo administrar una licorera | administrar licorera | licorera
-- [ ] Cómo administrar un almacén de ropa pequeño | administrar almacén de ropa | ropa
+- [x] Cómo administrar una licorera | administrar licorera | licorera → como-administrar-una-licorera (2026-12-09)
+- [x] Cómo administrar un almacén de ropa pequeño | administrar almacén de ropa | ropa → como-administrar-un-almacen-de-ropa-pequeno (2026-12-09)
 
 ## Comparativas y elección de herramientas
 - [x] Cuaderno o app: cómo llevar las cuentas de tu negocio | llevar cuentas del negocio | todos → cuaderno-o-app-como-llevar-las-cuentas-de-tu-negocio (2026-12-07)
-- [ ] Caja registradora o POS en el celular | caja registradora vs POS | comparativa
+- [x] Caja registradora o POS en el celular | caja registradora vs POS | comparativa → caja-registradora-o-pos-en-el-celular (2026-12-09)
 - [x] Qué es un sistema POS y para qué sirve en un negocio pequeño | qué es un sistema POS | informativa → que-es-un-sistema-pos-y-para-que-sirve-en-un-negocio-pequeno (2026-12-07)
 - [x] Cómo elegir un software POS para tu negocio en Colombia | software POS Colombia | comercial → como-elegir-un-software-pos-para-tu-negocio-en-colombia (2026-11-24)
 - [x] POS que funciona sin internet: por qué importa | POS sin internet | comercial → pos-que-funciona-sin-internet-por-que-importa (2026-11-23)
