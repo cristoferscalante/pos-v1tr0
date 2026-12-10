@@ -13,6 +13,7 @@ import path from 'node:path'
 import matter from 'gray-matter'
 import { marked } from 'marked'
 import sharp from 'sharp'
+import { POS_UBICACIONES } from './pos-ubicaciones.mjs'
 
 /**
  * Optimización automática de portadas: por cada imagen de content se generan versiones de
@@ -63,8 +64,8 @@ const ORG = {
   '@type': 'Organization', name: 'V1TR0', legalName: 'V1TR0 SAS', url: 'https://v1tr0.com',
   logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png` },
   address: { '@type': 'PostalAddress', streetAddress: 'Av. 3 # 18-21 Sur', addressLocality: 'Pitalito', addressRegion: 'Huila', postalCode: '417020', addressCountry: 'CO' },
-  areaServed: ['Pitalito', 'Neiva', 'Garzón', 'San Agustín', 'La Plata', 'Huila', 'Colombia'],
-  sameAs: ['https://v1tr0.com', TELEGRAM],
+  areaServed: ['Pitalito', 'Huila', 'Neiva', 'Garzón', 'La Plata', 'San Agustín', 'Isnos', 'Florencia', 'Caquetá', 'Popayán', 'Cauca', 'Mocoa', 'Puerto Asís', 'Putumayo', 'Pasto', 'Ipiales', 'Nariño', 'Ibagué', 'Tolima', 'Bogotá', 'Medellín', 'Cali', 'Barranquilla', 'Bucaramanga', 'Cartagena', 'Pereira', 'Colombia'],
+  sameAs: ['https://v1tr0.com', 'https://tecnocrypter.com', TELEGRAM],
 }
 const APP = {
   '@type': 'SoftwareApplication', name: 'V1TR0 POS', url: SITE, applicationCategory: 'BusinessApplication',
@@ -150,6 +151,16 @@ th{background:var(--card);color:#fff;text-align:left}th,td{padding:10px 12px;bor
 .card h3{margin:6px 0;color:#fff;font-size:19px;line-height:1.3}.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
 .card small{color:var(--cyan);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
 .wide{max-width:1080px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0}
+.chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--txt)}
+.planes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:22px 0}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.plan.pro{border-color:rgba(34,211,238,.55);background:linear-gradient(160deg,rgba(99,102,241,.16),rgba(17,24,39,.95))}
+.plan h3{margin:0 0 6px;color:#fff;font-size:20px}.plan .precio{font-size:26px;font-weight:800;color:var(--cyan);margin:4px 0 10px}
+.eco{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:24px 0}
+.eco a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--txt);display:block}
+.eco a strong{display:block;color:#fff;margin-bottom:4px}
+.eco a span{font-size:14px;color:var(--muted)}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer .in{max-width:1080px;margin:0 auto;padding:22px 20px;display:flex;flex-wrap:wrap;gap:10px 18px}
 footer a{color:var(--muted)}
 @media(max-width:640px){.top nav a.x{display:none}body{font-size:16.5px}}
@@ -162,13 +173,13 @@ const head = ({ title, desc, url, image, type = 'website', extra = '', robots = 
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="V1TR0 POS"><meta property="og:locale" content="es_CO">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${image}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Blog V1TR0 POS" href="${SITE}/blog/feed.xml">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" title="Blog V1TR0 POS" href="${SITE}/blog/feed.xml">
 <meta name="theme-color" content="#070b12"><style>${CSS}</style>${extra}</head><body>
 <header class="top"><div class="in"><a class="marca" href="/"><img src="/logo.svg" alt="" width="34" height="34">V1TR0 POS</a>
-<nav><a class="x" href="/blog/">Blog</a><a class="x" href="/#planes">Planes</a><a class="btn" href="/registro">Prueba gratis</a></nav></div></header>`
+<nav><a class="x" href="/cobertura/">Cobertura</a><a class="x" href="/blog/">Blog</a><a class="x" href="/#planes">Planes</a><a class="btn" href="/registro">Prueba gratis</a></nav></div></header>`
 
 const foot = `<footer><div class="in"><span>© ${new Date().getFullYear()} V1TR0 · Punto de venta para negocios en Colombia</span>
-<a href="/">Inicio</a><a href="/blog/">Blog</a><a href="/registro">Crear cuenta</a><a href="${tg('Hola, quiero información sobre V1TR0 POS para mi negocio.')}" rel="noopener">Telegram @V1tr0</a><a href="${correo('Información sobre V1TR0 POS')}">${CORREO}</a></div></footer></body></html>`
+<a href="/">Inicio</a><a href="/cobertura/">Cobertura en Colombia</a><a href="/software-pos-pitalito/">POS en Pitalito</a><a href="/blog/">Blog</a><a href="/registro">Crear cuenta</a><a href="https://v1tr0.com/" rel="noopener">Software a medida (V1TR0)</a><a href="https://tecnocrypter.com/ciberseguridad" rel="noopener">Ciberseguridad</a><a href="${tg('Hola, quiero información sobre V1TR0 POS para mi negocio.')}" rel="noopener">Telegram @V1tr0</a><a href="${correo('Información sobre V1TR0 POS')}">${CORREO}</a></div></footer></body></html>`
 
 const card = (p) => `<a class="card" href="/blog/${p.slug}/">${picture(p.cover, p.title, { sizes: '(max-width: 700px) 100vw, 360px' })}
 <div><small>${esc(p.category || 'Negocio')}</small><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></div></a>`
@@ -217,6 +228,119 @@ function paginaIndice(posts) {
 <div class="lista" style="margin-top:26px">${posts.map(card).join('') || '<p>Pronto publicaremos las primeras guías.</p>'}</div></main>` + foot
 }
 
+function paginaUbicacionPos(u) {
+  const url = `${SITE}/${u.slug}/`
+  const lugarLabel = u.region && u.region !== u.lugar ? `${u.lugar}, ${u.region}` : u.lugar
+  const ld = [
+    jsonld({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: `V1TR0 POS — Software Punto de Venta en ${u.lugar}`,
+      url,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Android, iOS, Windows, macOS (navegador web con modo sin internet)',
+      inLanguage: 'es-CO',
+      description: u.description,
+      publisher: ORG,
+      areaServed: [u.lugar, ...(u.municipios || [])].map((name) => ({ '@type': 'AdministrativeArea', name })),
+      offers: [
+        { '@type': 'Offer', name: 'Plan Estándar', price: '39900', priceCurrency: 'COP', description: 'Plan Estándar mensual ($39.900 COP/mes o $400.000/año) con prueba gratis de 7 días.' },
+        { '@type': 'Offer', name: 'Plan Premium con Facturación Electrónica DIAN', price: '54900', priceCurrency: 'COP', description: 'Plan Premium ($54.900 COP/mes o $570.000/año) con facturación electrónica DIAN.' },
+      ],
+    }),
+    jsonld({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'V1TR0 POS', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'Cobertura', item: `${SITE}/cobertura/` },
+        { '@type': 'ListItem', position: 3, name: `POS en ${u.lugar}`, item: url },
+      ],
+    }),
+    u.faqs?.length
+      ? jsonld({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: u.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        })
+      : '',
+  ].join('')
+  const extra = `<meta name="geo.region" content="${esc(u.geoRegion)}"><meta name="geo.placename" content="${esc(u.lugar)}">${ld}`
+  return head({ title: `${u.title} | V1TR0 POS`, desc: u.description, url, image: `${SITE}/icon-512.png`, extra }) + `
+<main><nav class="migas"><a href="/">Inicio</a> › <a href="/cobertura/">Cobertura</a> › ${esc(lugarLabel)}</nav>
+<article>
+<h1>${esc(u.h1)}</h1>
+<p>${esc(u.intro)}</p>
+<div class="corta"><b>Resumen directo</b><p>${esc(u.respuestaDirecta)}</p></div>
+<h2>Para qué negocios de ${esc(u.lugar)} está hecho V1TR0 POS</h2>
+<ul>${u.sectores.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+<h2>Por qué funciona tan bien en ${esc(u.lugar)}</h2>
+<p>${esc(u.diferencial)}</p>
+<h2>Planes en pesos colombianos (sin contratos de permanencia)</h2>
+<div class="planes">
+  <div class="plan">
+    <h3>Plan Estándar</h3>
+    <p class="precio">$39.900 COP / mes</p>
+    <p>O $400.000 COP al año (ahorras 2 meses). Ventas al detal y por mayor, modo sin internet, inventario con cámara, cuadre de caja, recibo térmico 58 mm y catálogo por WhatsApp.</p>
+  </div>
+  <div class="plan pro">
+    <h3>Plan Premium + DIAN</h3>
+    <p class="precio">$54.900 COP / mes</p>
+    <p>O $570.000 COP al año. Todo lo del Plan Estándar + facturación electrónica validada ante la DIAN (8 facturas/mes o 100 al año; recargas adicionales disponibles).</p>
+  </div>
+</div>
+${u.municipios?.length ? `<h2>Municipios y zonas atendidas alrededor de ${esc(u.lugar)}</h2><ul class="chips">${u.municipios.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
+<h2>¿También necesitas software a medida o ciberseguridad en ${esc(u.lugar)}?</h2>
+<div class="eco">
+  <a href="https://v1tr0.com/${esc(u.v1tr0Slug)}" target="_blank" rel="noopener">
+    <strong>Desarrollo de software en ${esc(u.lugar)} →</strong>
+    <span>Programadores y desarrollo de sistemas sencillos o complejos a medida con V1TR0.</span>
+  </a>
+  <a href="https://tecnocrypter.com/ciberseguridad/${esc(u.clave)}" target="_blank" rel="noopener">
+    <strong>Ciberseguridad en ${esc(u.lugar)} →</strong>
+    <span>Auditoría web, vigilancia de dominios y protección antifraude con TecnoCrypter.</span>
+  </a>
+</div>
+${u.faqs?.length ? `<section class="faq"><h2>Preguntas frecuentes sobre POS en ${esc(u.lugar)}</h2>${u.faqs.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</section>` : ''}
+</article>
+<section class="cta"><h2>Prueba V1TR0 POS en ${esc(u.lugar)} gratis 7 días</h2>
+<p>Empieza hoy desde tu celular, tableta o computador. Sin tarjeta de crédito y sin instalar nada.</p>
+<div class="bs"><a class="btn" href="/registro">Activar prueba gratis 7 días</a><a class="btn tg" href="${tg(`Hola, tengo un negocio en ${u.lugar} y quiero información de V1TR0 POS.`)}" rel="noopener">Escríbenos por Telegram</a></div>
+</section>
+</main>` + foot
+}
+
+function paginaCoberturaPos() {
+  const url = `${SITE}/cobertura/`
+  const desc = 'Cobertura de V1TR0 POS en Pitalito, Huila, sur de Colombia (Neiva, Garzón, La Plata, Florencia, Popayán, Mocoa, Pasto, Ibagué) y capitales (Bogotá, Medellín, Cali, Barranquilla, Bucaramanga, Cartagena, Pereira).'
+  const grupos = [
+    { titulo: 'Sede principal y Huila', items: POS_UBICACIONES.filter((u) => u.zona === 'sede') },
+    { titulo: 'Sur de Colombia', items: POS_UBICACIONES.filter((u) => u.zona === 'sur-colombia') },
+    { titulo: 'Capitales más importantes de Colombia', items: POS_UBICACIONES.filter((u) => u.zona === 'capitales') },
+    { titulo: 'Cobertura nacional', items: POS_UBICACIONES.filter((u) => u.zona === 'nacional') },
+  ]
+  const ld = jsonld({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Cobertura de V1TR0 POS en Colombia',
+    url,
+    description: desc,
+    inLanguage: 'es-CO',
+    publisher: ORG,
+  })
+  return head({ title: 'Software POS en Pitalito, Sur de Colombia y Capitales | V1TR0 POS', desc, url, image: `${SITE}/icon-512.png`, extra: ld }) + `
+<main class="wide">
+<nav class="migas"><a href="/">Inicio</a> › Cobertura en Colombia</nav>
+<h1>V1TR0 POS en Pitalito, el Sur de Colombia y todo el país</h1>
+<p style="color:var(--muted);max-width:740px">${esc(desc)}</p>
+${grupos.map((g) => `<section style="margin-top:34px"><h2 style="color:#fff;font-size:24px;margin:0 0 14px">${esc(g.titulo)}</h2>
+<div class="lista">${g.items.map((u) => `<a class="card" href="/${u.slug}/"><div><small>${esc(u.region || 'Colombia')}</small><h3>Software POS en ${esc(u.lugar)}</h3><p>${esc(u.description)}</p></div></a>`).join('')}</div></section>`).join('')}
+<section class="cta"><h2>Empieza hoy con 7 días gratis en cualquier ciudad de Colombia</h2>
+<p>Sin tarjeta, sin equipos costosos y con modo sin internet + facturación electrónica DIAN.</p>
+<div class="bs"><a class="btn" href="/registro">Crear mi cuenta gratis</a><a class="btn tg" href="${tg('Hola, quiero activar V1TR0 POS en mi negocio.')}" rel="noopener">Hablar por Telegram</a></div></section>
+</main>` + foot
+}
+
 function escribir(rel, contenido) {
   const f = path.join(DIST, rel)
   fs.mkdirSync(path.dirname(f), { recursive: true })
@@ -228,6 +352,8 @@ for (const p of posts) await optimizarPortada(p.cover)
 const publicos = posts.filter((p) => p.draft !== true)
 for (const p of posts) escribir(`blog/${p.slug}/index.html`, paginaPost(p, publicos.length ? publicos : posts))
 escribir('blog/index.html', paginaIndice(publicos))
+for (const u of POS_UBICACIONES) escribir(`${u.slug}/index.html`, paginaUbicacionPos(u))
+escribir('cobertura/index.html', paginaCoberturaPos())
 
 const hoy = new Date().toISOString().slice(0, 10)
 const ultimaFecha = publicos[0]?.updated || publicos[0]?.date || hoy
@@ -235,6 +361,8 @@ escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <url><loc>${SITE}/</loc><lastmod>${ultimaFecha}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
 <url><loc>${SITE}/registro</loc><lastmod>${ultimaFecha}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>${SITE}/cobertura/</loc><lastmod>${hoy}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+${POS_UBICACIONES.map((u) => `<url><loc>${SITE}/${u.slug}/</loc><lastmod>${hoy}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>`).join('\n')}
 <url><loc>${SITE}/blog/</loc><lastmod>${ultimaFecha}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
 ${publicos.map((p) => {
   const imgUrl = p.cover ? (p.cover.startsWith('http') ? p.cover : `${SITE}${p.cover}`) : ''
@@ -358,7 +486,11 @@ escribir('llms.txt', `# V1TR0 POS
 - Precios: plan Estándar $39.900 COP al mes o $400.000 al año. Plan Premium $54.900 COP al mes o $570.000 al año, con facturación electrónica DIAN (100 facturas al año; 8 por mes en el plan mensual; recarga de 100 por $170.000). Prueba gratis 7 días sin tarjeta en ${SITE}/registro.
 - Contacto: Telegram @V1tr0 (${TELEGRAM}) · correo ${CORREO}
 
+## Cobertura por ciudad en Colombia
+- [Cobertura completa V1TR0 POS](${SITE}/cobertura/)
+${POS_UBICACIONES.map((u) => `- [${u.title}](${SITE}/${u.slug}/): ${u.respuestaDirecta}`).join('\n')}
+
 ## Guías del blog
 ${publicos.map((p) => `- [${p.title}](${p.url}): ${p.resumen || p.description}`).join('\n')}
 `)
-console.log(`Blog: ${publicos.length} artículos publicados${DRAFTS ? `, ${posts.length - publicos.length} borradores en vista previa` : ''} -> dist/blog`)
+console.log(`Blog: ${publicos.length} artículos publicados + ${POS_UBICACIONES.length} plazas POS${DRAFTS ? `, ${posts.length - publicos.length} borradores en vista previa` : ''} -> dist/`)

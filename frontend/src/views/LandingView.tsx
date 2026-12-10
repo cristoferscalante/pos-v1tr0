@@ -397,6 +397,8 @@ export function LandingView() {
         <span>© {new Date().getFullYear()} V1TR0 · Punto de venta para negocios en Colombia</span>
         <a href={waGeneral} target="_blank" rel="noreferrer">Telegram {SALES_CONTACT_DISPLAY}</a>
         <a href={emailLink('Información sobre V1TR0 POS', 'Hola, quiero información sobre V1TR0 POS para mi negocio.')}>{SALES_EMAIL}</a>
+        <a href="/cobertura/">Cobertura en Colombia</a>
+        <a href="/software-pos-pitalito/">POS en Pitalito</a>
         <a href="/blog/">Blog: guías para tu negocio</a>
         <a href="/login">Ingresar</a>
       </footer>
